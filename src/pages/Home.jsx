@@ -45,7 +45,7 @@ export default function Home() {
           </p>
           <div className="hero-actions">
             <a className="btn btn-primary" href="#projects">View work</a>
-            <a className="btn btn-ghost" href="/assets/Dorra_Guesmi_CV.pdf" download>Download CV</a>
+            <a className="btn btn-ghost" href={`${import.meta.env.BASE_URL}assets/Dorra_Guesmi_CV.pdf`} download>Download CV</a>
           </div>
           <div className="hero-links">
             <a href="https://github.com/Dorraguesmi" target="_blank" rel="noopener">
@@ -230,7 +230,7 @@ export default function Home() {
               <span className="contact-label">linkedin</span>
               <span className="contact-value">Dorra Guesmi</span>
             </a>
-            <a className="contact-card" href="/assets/Dorra_Guesmi_CV.pdf" download>
+            <a className="contact-card" href={`${import.meta.env.BASE_URL}assets/Dorra_Guesmi_CV.pdf`} download>
               <span className="contact-label">resume</span>
               <span className="contact-value">Download CV (PDF)</span>
             </a>
