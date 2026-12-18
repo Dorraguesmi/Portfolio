@@ -1,0 +1,27 @@
+<!doctype html>
+<!--
+  GitHub Pages only serves static files, so a direct visit or refresh on a
+  route like /projects has no projects.html to find and 404s. GitHub Pages
+  does serve this 404.html for that request, though — so it redirects back
+  to index.html with the attempted path packed into a query string, and the
+  matching script in index.html's <head> unpacks it and hands the real path
+  back to React Router. (The standard "spa-github-pages" trick.)
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Dorra Guesmi — Software Developer</title>
+    <script>
+      var path = location.pathname + location.search + location.hash;
+      // Strip the whole route, including nested ones like /projects/<id>, so
+      // the redirect lands on index.html rather than on this page again.
+      location.replace(
+        location.origin +
+          location.pathname.replace(/\/(projects(\/.*)?|[^/]*)$/, '/') +
+          '?redirect=' +
+          encodeURIComponent(path)
+      );
+    </script>
+  </head>
+  <body></body>
+</html>
